@@ -1,0 +1,19 @@
+#!/bin/bash
+
+ETCDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OS="$(uname -s)"
+
+# setup the symlinks
+echo "Creating symlinks..."
+
+function link {
+  echo "linking $2 -> $1"
+  ln -iTs $1 $2
+}
+
+link $ETCDIR/gitconfig ${HOME}/.gitconfig
+link $ETCDIR/gitignore ${HOME}/.gitignore
+link $ETCDIR/tmux.conf ${HOME}/.tmux.conf
+
+link $ETCDIR/emacs/init.el ${HOME}/.emacs.d/init.el
+link $ETCDIR/emacs/lisp ${HOME}/.emacs.d/lisp
