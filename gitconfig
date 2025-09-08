@@ -1,0 +1,13 @@
+[user]
+	email = alex.grubb@gmail.com
+	name = Alex Grubb
+[core]
+	excludesfile = ~/.gitignore
+	editor = emacs -nw
+[alias]
+	graph = log --graph --all --format=format:'%C(blue)%h%C(reset) - %C(cyan)%aD%C(reset) %C(green)(%ar)%C(reset)%C(yellow)%d%C(reset)%n''          %s %C(bold)%an%C(reset)' --abbrev-commit
+	shortgraph = log --graph --all --format=format:'%C(blue)%h%C(reset) - %C(cyan)%aD%C(reset) %C(green)(%ar)%C(reset)%C(yellow)%d%C(reset)%n''          %s %C(bold)%an%C(reset)' --abbrev-commit --simplify-by-decoration
+[github]
+	user = agrubb
+[color]
+	ui = true
