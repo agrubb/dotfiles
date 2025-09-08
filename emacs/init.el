@@ -3,7 +3,9 @@
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file :no-error-if-file-is-missing)
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Set up the package manager
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (require 'package)
 (package-initialize)
@@ -21,7 +23,9 @@
                (display-buffer-no-window)
                (allow-no-window . t)))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Theming
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (setq-default frame-background-mode 'dark)
 (setq-default terminal-background-mode `dark)
@@ -63,10 +67,9 @@
 (scroll-bar-mode 1)
 (tool-bar-mode -1)
 
-;; Force use of the ANSI colors because the defaults on 256 colors are hot garbage.
-(setq-default tty-color-mode 'ansi8)
-
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Generic settings
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (setq-default tab-width 2)
 (setq-default indent-tabs-mode nil)
