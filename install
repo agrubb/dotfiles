@@ -20,3 +20,6 @@ link $ETCDIR/tmux.conf ${HOME}/.tmux.conf
 
 link $ETCDIR/emacs/init.el ${HOME}/.emacs.d/init.el
 link $ETCDIR/emacs/lisp ${HOME}/.emacs.d/lisp
+
+# Just copy dircolors since it is being generated.
+$ETCDIR/bin/convert-dircolors-to-aixterm $ETCDIR/dircolors-solarized/dircolors.ansi-dark > ${HOME}/.dircolors

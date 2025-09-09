@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# A shell script to convert dircolors codes from bright/bold (01;3x)
+# to the modern bright format (00;9x).
+
+# --- Script Usage ---
+# ./convert_colors.sh <input_file> > <output_file>
+# Example: ./convert_colors.sh my_old_dircolors > my_new_dircolors
+
+# Check if an input file was provided as an argument.
+if [ -z "$1" ]; then
+    echo "Error: No input file specified." >&2
+    echo "Usage: $0 <input_dircolors_file>" >&2
+    exit 1
+fi
+
+# Check if the specified input file exists and is readable.
+if [ ! -r "$1" ]; then
+    echo "Error: Input file '$1' not found or is not readable." >&2
+    exit 1
+fi
+
+# Use sed to find and replace the color codes.
+#   s/ ... / ... /g   : Substitute command, 'g' means replace all occurrences on a line.
+#   0\?1;3            : Matches '1;3' preceded by an optional '0'.
+#   \([0-7]\)         : Matches a single digit from 0 to 7 and "captures" it.
+#   00;9\1            : Replaces the matched pattern with '00;9' followed by the captured digit.
+sed 's/0\?1;3\([0-7]\)/00;9\1/g' "$1"
