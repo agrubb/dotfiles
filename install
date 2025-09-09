@@ -11,6 +11,9 @@ function link {
   ln -iTs $1 $2
 }
 
+link $ETCDIR/bashrc ${HOME}/.bashrc
+link $ETCDIR/profile ${HOME}/.profile
+
 link $ETCDIR/gitconfig ${HOME}/.gitconfig
 link $ETCDIR/gitignore ${HOME}/.gitignore
 link $ETCDIR/tmux.conf ${HOME}/.tmux.conf
